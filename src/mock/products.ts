@@ -2,8 +2,8 @@ import type { ProductsType } from "~/types";
 
 export const products: ProductsType = [
   {
-    id: 1,
-    name: "Adidas CoreFit T-Shirt",
+    product_id: 1,
+    name: "Adproduct_idas CoreFit T-Shirt",
     shortDescription:
       "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
     description:
@@ -21,7 +21,7 @@ export const products: ProductsType = [
     updatedAt: new Date(),
   },
   {
-    id: 2,
+    product_id: 2,
     name: "Puma Ultra Warm Zip",
     shortDescription:
       "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
@@ -36,7 +36,7 @@ export const products: ProductsType = [
     updatedAt: new Date(),
   },
   {
-    id: 3,
+    product_id: 3,
     name: "Nike Air Essentials Pullover",
     shortDescription:
       "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
@@ -55,7 +55,7 @@ export const products: ProductsType = [
     updatedAt: new Date(),
   },
   {
-    id: 4,
+    product_id: 4,
     name: "Nike Dri Flex T-Shirt",
     shortDescription:
       "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
@@ -70,7 +70,7 @@ export const products: ProductsType = [
     updatedAt: new Date(),
   },
   {
-    id: 5,
+    product_id: 5,
     name: "Under Armour StormFleece",
     shortDescription:
       "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
@@ -89,7 +89,7 @@ export const products: ProductsType = [
     updatedAt: new Date(),
   },
   {
-    id: 6,
+    product_id: 6,
     name: "Nike Air Max 270",
     shortDescription:
       "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
@@ -104,7 +104,7 @@ export const products: ProductsType = [
     updatedAt: new Date(),
   },
   {
-    id: 7,
+    product_id: 7,
     name: "Nike Ultraboost Pulse ",
     shortDescription:
       "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
@@ -119,7 +119,7 @@ export const products: ProductsType = [
     updatedAt: new Date(),
   },
   {
-    id: 8,
+    product_id: 8,
     name: "Levi’s Classic Denim",
     shortDescription:
       "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",

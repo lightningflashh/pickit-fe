@@ -23,25 +23,49 @@ export interface UpdateUserPayload {
 
 
 export type ProductType = {
-  id: string | number;
+  product_id: string;
   name: string;
-  shortDescription: string;
+  short_description: string;
+  description: string;
+  brand: string;
+  images: Record<string, string>;
+};
+
+export type VariantType = {
+  product_id: string;
+  name: string;
+  short_description: string;
   description: string;
   categorySlug: string;
   price: number;
-  sizes: string[];
-  colors: string[];
+  size: Size;
+  color: Color;
+  stock: number;
   images: Record<string, string>;
   createdAt: Date;
   updatedAt: Date;
 };
 
+export interface Size {
+  size_id: string;
+  name: string;
+  created_at: Date;
+  updated_at: Date;
+}
+
+export interface Color {
+  color_id: string;
+  name: string;
+  created_at: Date;
+  updated_at: Date;
+}
+
 export type ProductsType = ProductType[];
 
 export type CartItemType = ProductType & {
   quantity: number;
-  selectedSize: string;
-  selectedColor: string;
+  selectedSize: Size;
+  selectedColor: Color;
 };
 
 export type CartItemsType = CartItemType[];

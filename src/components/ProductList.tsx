@@ -1,7 +1,9 @@
-import { products } from "~/mock/products";
+import { useEffect, useState } from "react";
 import Categories from "~/components/Categories";
 import ProductCard from "~/components/ProductCard";
 import Filter from "~/components/Filter";
+import type { ProductType } from "~/types";
+import { getProducts } from "~/apis";
 
 const ProductList = ({
   category,
@@ -14,35 +16,34 @@ const ProductList = ({
   search?: string;
   params?: string;
 }) => {
-  let filteredProducts = [...products];
+  const [products, setProducts] = useState<ProductType[]>([]);
+  const [loading, setLoading] = useState(false);
 
-  // Filter category
-  if (category) {
-    filteredProducts = filteredProducts.filter(
-      (product) => product.categorySlug === category
-    );
-  }
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
 
-  // Search by name
-  if (search) {
-    filteredProducts = filteredProducts.filter((product) =>
-      product.name.toLowerCase().includes(search.toLowerCase())
-    );
-  }
+        const response = await getProducts({ slug: category, sort, search });
 
-  // Sort
-  if (sort === "price_asc") {
-    filteredProducts.sort((a, b) => a.price - b.price);
-  }
+        let data = response.data;
 
-  if (sort === "price_desc") {
-    filteredProducts.sort((a, b) => b.price - a.price);
-  }
+        console.log("Fetched products:", data);
 
-  // Homepage limit
-  if (params === "homepage") {
-    filteredProducts = filteredProducts.slice(0, 8);
-  }
+        if (params === "homepage") {
+          data = data.slice(0, 8);
+        }
+
+        setProducts(data);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProducts();
+  }, [category, sort, search, params]);
 
   return (
     <div className="w-full">
@@ -50,9 +51,18 @@ const ProductList = ({
 
       {params === "products" && <Filter />}
 
+      {/* LOADING */}
+      {loading && <p className="text-center">Loading...</p>}
+
+      {/* EMPTY */}
+      {!loading && products.length === 0 && (
+        <p className="text-center text-gray-500">No products found</p>
+      )}
+
+      {/* LIST */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-12">
-        {filteredProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
+        {products.map((product) => (
+          <ProductCard key={product.product_id} product={product} />
         ))}
       </div>
 

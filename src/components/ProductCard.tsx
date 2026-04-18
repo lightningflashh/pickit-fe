@@ -1,135 +1,53 @@
-import useCartStore from "~/stores/cartStore";
 import { ShoppingCart } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useState } from "react";
-import { toast } from "react-toastify";
+import { Link, useNavigate } from "react-router-dom";
 import type { ProductType } from "~/types";
 
 const ProductCard = ({ product }: { product: ProductType }) => {
-  const [productTypes, setProductTypes] = useState({
-    size: product.sizes[0],
-    color: product.colors[0],
-  });
+  const navigate = useNavigate();
 
-  const { addToCart } = useCartStore();
-
-  const handleProductType = ({
-    type,
-    value,
-  }: {
-    type: string;
-    value: string;
-  }) => {
-    setProductTypes((prev) => ({
-      ...prev,
-      [type]: value,
-    }));
-  };
-
-  const handleAddToCart = () => {
-    addToCart({
-      ...product,
-      quantity: 1,
-      selectedSize: productTypes.size,
-      selectedColor: productTypes.color,
-    });
-
-    toast.success("Product added to cart");
+  const handleGoToDetail = () => {
+    navigate(`/products/${product.product_id}`);
   };
 
   return (
-    <div className= "shadow-lg rounded-lg overflow-hidden" >
-    {/* IMAGE */ }
-    < Link to = {`/products/${product.id}`
-}>
-  <div className="relative aspect-[2/3] overflow-hidden" >
-    <img
-            src={ product.images?.[productTypes.color] || "" }
-alt = { product.name }
-className = "w-full h-full object-cover hover:scale-105 transition-all duration-300"
-  />
-  </div>
-  </Link>
+    <div className="group shadow-md hover:shadow-xl rounded-xl overflow-hidden transition-all duration-300">
+      <Link to={`/products/${product.product_id}`}>
+        <div className="relative aspect-[2/3] overflow-hidden">
+          {/* IMAGE */}
+          <img
+            src={product.images?.[0] || "/products/1g.png"}
+            alt={product.name}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
 
-{/* PRODUCT DETAIL */ }
-<div className="flex flex-col gap-4 p-4" >
-  <h1 className="font-medium" > { product.name } </h1>
+          <span className="absolute top-2 left-2 bg-black/70 backdrop-blur-sm text-white text-[10px] px-2 py-1 rounded-md">
+            {product.brand}
+          </span>
 
-    < p className = "text-sm text-gray-500" >
-      { product.shortDescription }
-      </p>
-
-{/* PRODUCT TYPES */ }
-<div className="flex items-center gap-4 text-xs" >
-  {/* SIZE */ }
-  < div className = "flex flex-col gap-1" >
-    <span className="text-gray-500" > Size </span>
-
-      < select
-className = "ring ring-gray-300 rounded-md px-2 py-1"
-onChange = {(e) =>
-handleProductType({
-  type: "size",
-  value: e.target.value,
-})
-              }
+          <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                handleGoToDetail();
+              }}
+              className="bg-white text-black px-3 py-1 rounded-md text-sm font-medium flex items-center gap-2 shadow"
             >
-{
-  product.sizes.map((size: string) => (
-    <option key= { size } value = { size } >
-    { size.toUpperCase() }
-    </option>
-  ))
-}
-  </select>
-  </div>
+              <ShoppingCart className="w-4 h-4" />
+              View
+            </button>
+          </div>
+        </div>
+      </Link>
 
-{/* COLOR */ }
-<div className="flex flex-col gap-1" >
-  <span className="text-gray-500" > Color </span>
+      {/* INFO */}
+      <div className="p-4 flex flex-col gap-1">
+        <h1 className="font-medium line-clamp-1">{product.name}</h1>
 
-    < div className = "flex items-center gap-2" >
-    {
-      product.colors.map((color: string) => (
-        <div
-                  key= { color }
-                  onClick = {() =>
-        handleProductType({
-          type: "color",
-          value: color,
-        })
-                  }
-className = {`cursor-pointer border rounded-full p-[2px] ${productTypes.color === color
-    ? "border-gray-400"
-    : "border-gray-200"
-  }`}
-                >
-  <div
-                    className="w-[14px] h-[14px] rounded-full"
-style = {{ backgroundColor: color }}
-                  />
-  </div>
-              ))}
-</div>
-  </div>
-  </div>
-
-{/* PRICE */ }
-<div className="flex items-center justify-between" >
-  <p className="font-medium" >
-    ${ product.price.toFixed(2) }
-</p>
-
-  < button
-onClick = { handleAddToCart }
-className = "ring-1 ring-gray-200 shadow-lg rounded-md px-2 py-1 text-sm cursor-pointer hover:text-white hover:bg-black transition-all duration-300 flex items-center gap-2"
-  >
-  <ShoppingCart className="w-4 h-4" />
-    Add to Cart
-      </button>
+        <p className="text-sm text-gray-500 line-clamp-2">
+          {product.short_description}
+        </p>
       </div>
-      </div>
-      </div>
+    </div>
   );
 };
 

@@ -36,3 +36,19 @@ export const refreshTokenAPI = async () => {
   const response = await authorizedAxiosInstance.get(`${API_ROOT}/v1/users/refresh_token`)
   return response.data
 }
+
+export const getProducts = async (params: { slug?: string; search?: string; sort?: string }) => {
+  const response = await authorizedAxiosInstance.get(`${API_ROOT}/v1/products`, { params })
+  return response.data
+}
+
+export const getProductById = async (productId: string) => {
+  const response = await authorizedAxiosInstance.get(`${API_ROOT}/v1/products/${productId}`)
+  return response.data
+}
+
+export const getVariantByProductId = async (productId: string) => {
+  const response = await authorizedAxiosInstance.get(`${API_ROOT}/v1/variants/product/${productId}`)
+  console.log('API response for variants:', response.data)
+  return response.data
+}

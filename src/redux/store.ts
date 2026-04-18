@@ -2,6 +2,7 @@ import { configureStore } from '@reduxjs/toolkit'
 import { userReducer } from '~/redux/user/userSlice'
 import { combineReducers } from 'redux'
 import { persistReducer } from 'redux-persist'
+import { cartReducer } from '~/redux/cart/cartSlice'
 
 const storage = {
   getItem: (key: string) => Promise.resolve(localStorage.getItem(key)),
@@ -24,7 +25,8 @@ const rootPersistConfig = {
 }
 
 const reducers = combineReducers({
-  user: userReducer
+  user: userReducer,
+  cart: cartReducer
 })
 
 const persistedReducer = persistReducer(rootPersistConfig, reducers)

@@ -8,6 +8,7 @@ import NotFound from '~/pages/404/NotFound'
 import { selectCurrentUser } from '~/redux/user/userSlice'
 import type { User } from '~/types'
 import HomePage from "~/pages/Home/Home"
+import ProductPage from "~/pages/Product/Product"
 
 
 const ProtectedRoute = ({ user }: { user: User | null }) => {
@@ -33,6 +34,7 @@ function App() {
         <Route path='/login' element={<Auth />} />
         <Route path='/register' element={<Auth />} />
         <Route path='/account/verification' element={<AccountVerification />} />
+        <Route path="/products/:id" element={<ProductPage />} />
         <Route path='/404' element={<NotFound />} />
         <Route path='*' element={<NotFound />} />
       </Routes>
