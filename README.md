@@ -1,75 +1,117 @@
-# React + TypeScript + Vite
+# PickIt - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, full-stack e-commerce platform built with React, TypeScript, and Vite. PickIt provides users with an intuitive shopping experience featuring product discovery, intelligent filtering, secure authentication, and cart management.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+PickIt Frontend is a responsive web application designed to deliver a seamless shopping experience. The application features advanced product browsing capabilities, user authentication with email verification, a persistent shopping cart system, and state management powered by Redux.
 
-## React Compiler
+## Key Features
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **Product Discovery**: Browse and search through a comprehensive product catalog with real-time filtering
+- **User Authentication**: Secure registration and login with email account verification
+- **Shopping Cart**: Add, remove, and manage items with persistent cart state
+- **Advanced Filtering**: Filter products by category and apply multiple search criteria
+- **Responsive Design**: Optimized user interface for desktop and mobile devices
+- **State Management**: Centralized state management using Redux for cart and user data
+- **Type Safety**: Built with TypeScript for improved code quality and maintainability
 
-Note: This will impact Vite dev & build performances.
+## Technology Stack
 
-## Expanding the ESLint configuration
+- **Frontend Framework**: [React 18](https://react.dev)
+- **Language**: [TypeScript](https://www.typescriptlang.org)
+- **Build Tool**: [Vite](https://vitejs.dev)
+- **State Management**: [Redux Toolkit](https://redux-toolkit.js.org)
+- **Styling**: CSS3
+- **Linting**: [ESLint](https://eslint.org)
+- **HTTP Client**: Axios
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project Structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── components/          # Reusable UI components
+├── pages/              # Page-level components
+├── redux/              # Redux store and slices
+├── utils/              # Utility functions and helpers
+├── apis/               # API integration layer
+├── mock/               # Mock data for development
+└── types.ts            # TypeScript type definitions
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Prerequisites
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js (v16 or higher)
+- Yarn package manager
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd pickit-fe
 ```
+
+2. Install dependencies:
+```bash
+yarn install
+```
+
+3. Start the development server:
+```bash
+yarn dev
+```
+
+The application will be available at `http://localhost:5173`
+
+## Available Scripts
+
+- `yarn dev` - Start the development server with hot module replacement
+- `yarn build` - Build the application for production
+- `yarn preview` - Preview the production build locally
+- `yarn lint` - Run ESLint to check code quality
+- `yarn lint:fix` - Automatically fix ESLint issues
+
+## Development
+
+### Code Quality
+
+This project follows strict code quality standards with ESLint configuration for TypeScript and React. Run linting before committing changes:
+
+```bash
+yarn lint:fix
+```
+
+### Environment Setup
+
+Configure environment variables by creating a `.env` file in the project root with the necessary API endpoints and authentication settings.
+
+## Performance Optimizations
+
+- React Compiler enabled for automatic memoization and optimization
+- Code splitting via Vite for optimal bundle sizes
+- Lazy loading for route-based code splitting
+
+## Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+
+## Contributing
+
+1. Create a feature branch: `git checkout -b feature/your-feature`
+2. Commit your changes: `git commit -am 'Add your feature'`
+3. Push to the branch: `git push origin feature/your-feature`
+4. Submit a pull request
+
+## License
+
+This project is proprietary and confidential.
+
+## Support
+
+For issues, questions, or suggestions, please open an issue in the repository or contact the development team.

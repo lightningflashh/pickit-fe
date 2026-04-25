@@ -1,7 +1,7 @@
 export interface User {
   user_id: string
   email: string
-  username: string
+  full_name: string
   avatar?: string
 }
 
@@ -17,7 +17,7 @@ export interface RegistrationUser {
 }
 
 export interface UpdateUserPayload {
-  username?: string
+  full_name?: string
   avatar?: string
 }
 
@@ -32,6 +32,7 @@ export type ProductType = {
 };
 
 export type VariantType = {
+  variant_id: string;
   product_id: string;
   name: string;
   short_description: string;
@@ -69,3 +70,46 @@ export type CartItemType = ProductType & {
 };
 
 export type CartItemsType = CartItemType[];
+
+export interface CartItem {
+  id: string
+  size: string
+  color: string
+  quantity: number
+  product_name: string
+  price: number
+}
+
+export interface CartMeta {
+  total: number
+  uniqueVariants: number
+  page: number
+  pageSize: number
+  totalPages: number
+}
+
+export interface CartResponse {
+  message: string
+  data: {
+    items: {
+      variant_id: string
+      size: string
+      color: string
+      quantity: number
+      price: number
+      product_name: string
+    }[]
+    meta: CartMeta
+  }
+}
+
+export interface CartState {
+  items: CartItem[]
+  meta: CartMeta | null
+  loading: boolean
+  error: string | null
+}
+
+export interface RootState {
+  cart: CartState
+}

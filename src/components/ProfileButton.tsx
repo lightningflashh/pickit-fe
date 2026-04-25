@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { UserRound, LogOut, ShoppingBag, User} from "lucide-react";
 import { useSelector, useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { selectCurrentUser, logoutUserAPI } from "~/redux/user/userSlice";
 import type { AppDispatch } from "~/redux/store";
+import { fetchCart } from "~/redux/cart/cartSlice";
 
 const ProfileButton = () => {
   const currentUser = useSelector(selectCurrentUser);
@@ -13,6 +14,12 @@ const ProfileButton = () => {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const hasUserId = Boolean(currentUser?.user_id);
+
+  useEffect(() => {
+  if (currentUser?.user_id) {
+    dispatch(fetchCart());
+  }
+  }, [currentUser?.user_id, dispatch]);
 
   const handleLogout = async () => {
     try {
@@ -45,7 +52,7 @@ const ProfileButton = () => {
         className="inline-flex items-center gap-1.5 px-1 py-1.5 text-xs font-medium uppercase tracking-wide text-gray-600"
       >
         <UserRound className="h-4 w-4" />
-        {currentUser?.username || "Profile"}
+        {currentUser?.full_name || "Profile"}
       </button>
 
       {/* Dropdown */}

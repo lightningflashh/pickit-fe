@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react'
 import { toast } from 'react-toastify'
 import { useDispatch } from 'react-redux'
 import { addToCart } from '~/redux/cart/cartSlice'
+import type { AppDispatch } from '~/redux/store'
 
 interface Props {
   product: ProductType
@@ -14,18 +15,16 @@ interface Props {
 }
 
 const ProductInteraction = ({
-  product,
   variants,
   selectedSize,
   selectedColor
 }: Props) => {
   const navigate = useNavigate()
   const location = useLocation()
-  const dispatch = useDispatch()
+  const dispatch = useDispatch<AppDispatch>()
 
   const [quantity, setQuantity] = useState(1)
 
-  // 🔥 sizes
   const sizes = useMemo(
     () =>
       [...new Set(
@@ -34,7 +33,6 @@ const ProductInteraction = ({
     [variants]
   )
 
-  // 🔥 colors
   const colors = useMemo(
     () =>
       [...new Set(
@@ -43,14 +41,12 @@ const ProductInteraction = ({
     [variants]
   )
 
-  // 🔥 available sizes theo color
   const availableSizes = useMemo(() => {
     return variants
       .filter((v) => v.color?.name === selectedColor)
       .map((v) => v.size?.name)
   }, [variants, selectedColor])
 
-  // 🔥 selected variant
   const selectedVariant = useMemo(() => {
     return variants.find(
       (v) =>
@@ -59,7 +55,6 @@ const ProductInteraction = ({
     )
   }, [variants, selectedSize, selectedColor])
 
-  // 🔥 quantity hợp lệ (KHÔNG cần useEffect nữa)
   const safeQuantity = useMemo(() => {
     if (!selectedVariant) return 1
     return Math.min(quantity, selectedVariant.stock)
@@ -107,13 +102,8 @@ const ProductInteraction = ({
 
     dispatch(
       addToCart({
-        id: "abc",
-        productId: product.product_id,
-        name: product.name,
-        price: selectedVariant.price,
-        quantity: safeQuantity,
-        selectedSize,
-        selectedColor
+        variant_id: selectedVariant.variant_id,
+        quantity: safeQuantity
       })
     )
 

@@ -3,6 +3,7 @@ import { userReducer } from '~/redux/user/userSlice'
 import { combineReducers } from 'redux'
 import { persistReducer } from 'redux-persist'
 import { cartReducer } from '~/redux/cart/cartSlice'
+import { useDispatch } from 'react-redux'
 
 const storage = {
   getItem: (key: string) => Promise.resolve(localStorage.getItem(key)),
@@ -41,3 +42,5 @@ export const store = configureStore({
 
 export type RootState = ReturnType<typeof store.getState>
 export type AppDispatch = typeof store.dispatch
+
+export const useAppDispatch = () => useDispatch<AppDispatch>()
